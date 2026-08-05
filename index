@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Diseño Instruccional - Gerdy Alexia Pinares</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        msblue: '#0078D4',
+                        pbiyellow: '#F2C811',
+                        darkslate: '#212121',
+                        lightgray: '#F3F2F1'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8; 
+        }
+        .nav-item.active {
+            background-color: #e5f1fb;
+            color: #0078D4;
+            border-left: 4px solid #0078D4;
+            font-weight: 600;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Table Styles for Guion */
+        .script-table th, .script-table td {
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            vertical-align: top;
+        }
+        .script-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <!-- Sidebar / Menú -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col hidden md:flex z-20">
+        <div class="p-6 border-b border-gray-200">
+            <h1 class="text-xl font-bold text-msblue tracking-tight">Portafolio<br><span class="text-slate-700">Diseño Instruccional</span></h1>
+            <p class="text-xs text-slate-500 mt-2 font-medium">Por Gerdy A. Pinares Loayza</p>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="#" onclick="showSection('inicio', this)" class="nav-item active flex items-center px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-home w-6"></i> Inicio y Contexto
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('silabo', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-book w-6"></i> Sílabo del Curso
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('guion', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-video w-6"></i> Guion Instruccional
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('consigna', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-tasks w-6"></i> Consigna de Proyecto
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('rubrica', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-table w-6"></i> Rúbrica Analítica
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('perfil', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-user-tie w-6"></i> Perfil Docente
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('requisitos', this)" class="nav-item flex items-center px-6 py-3 text-sm text-slate-600 border-left-transparent border-l-4 hover:bg-slate-50 transition-colors">
+                        <i class="fas fa-laptop-code w-6"></i> Requisitos SW/HW
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="p-4 border-t border-gray-200 bg-slate-50">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-msblue text-white flex items-center justify-center font-bold text-sm">GP</div>
+                <div>
+                    <p class="text-xs font-bold text-slate-700">Muestra Profesional</p>
+                    <p class="text-xs text-slate-500">Business Intelligence</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Menú Móvil -->
+    <div class="md:hidden fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-30 flex justify-between items-center p-4">
+        <h1 class="text-lg font-bold text-msblue">Portafolio DI</h1>
+        <button onclick="toggleMobileMenu()" class="text-slate-600 focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    
+    <div id="mobileMenu" class="md:hidden fixed top-[61px] left-0 right-0 bg-white shadow-xl z-20 hidden flex-col border-b border-gray-200">
+        <!-- Enlaces Móviles (mismos que arriba) -->
+         <a href="#" onclick="showSection('inicio', this); toggleMobileMenu()" class="px-6 py-3 text-sm font-medium text-msblue border-b border-gray-100"><i class="fas fa-home w-6"></i> Inicio</a>
+         <a href="#" onclick="showSection('silabo', this); toggleMobileMenu()" class="px-6 py-3 text-sm font-medium text-slate-600 border-b border-gray-100"><i class="fas fa-book w-6"></i> Sílabo</a>
+         <a href="#" onclick="showSection('guion', this); toggleMobileMenu()" class="px-6 py-3 text-sm font-medium text-slate-600 border-b border-gray-100"><i class="fas fa-video w-6"></i> Guion Instruccional</a>
+         <a href="#" onclick="showSection('consigna', this); toggleMobileMenu()" class="px-6 py-3 text-sm font-medium text-slate-600 border-b border-gray-100"><i class="fas fa-tasks w-6"></i> Consigna</a>
+         <a href="#" onclick="showSection('rubrica', this); toggleMobileMenu()" class="px-6 py-3 text-sm font-medium text-slate-600 border-b border-gray-100"><i class="fas fa-table w-6"></i> Rúbrica</a>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 overflow-y-auto bg-lightgray pt-16 md:pt-0 relative">
+        <div class="max-w-5xl mx-auto p-6 md:p-10">
+
+            <!-- ===================== SECCIÓN 1: INICIO ===================== -->
+            <section id="inicio" class="content-section fade-in block">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+                    <div class="h-32 bg-gradient-to-r from-msblue to-blue-800 flex items-center px-8 relative">
+                        <div class="absolute right-0 bottom-0 opacity-20">
+                            <i class="fas fa-chart-pie text-9xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-white relative z-10">Business Intelligence con Power BI</h2>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="bg-pbiyellow text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">Especialización</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">Modalidad Virtual</span>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">24 Horas</span>
+                        </div>
+
+                        <!-- Nota de Confidencialidad (¡Importante para la entrevista!) -->
+                        <div class="bg-blue-50 border-l-4 border-msblue p-5 rounded-r-lg mb-8">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-shield-alt text-msblue text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="text-sm font-bold text-msblue mb-1">Nota sobre Confidencialidad y Propiedad Intelectual</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Por motivos de estricta confidencialidad (NDAs) y respeto a la propiedad intelectual de mis clientes e instituciones contratantes, no me es posible compartir los materiales desarrollados en proyectos anteriores. 
+                                        <br><br>
+                                        Sin embargo, <strong>este portafolio es una muestra original elaborada desde cero</strong>, diseñada específicamente para demostrar mi metodología, rigor académico y capacidad para virtualizar contenidos de alto nivel orientados al mercado laboral.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-gray-200 pb-2">Sobre esta muestra</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Este documento digital simula el paquete de entregables de diseño instruccional para un curso de especialización tecnológica. Incluye:
+                        </p>
+                        <ul class="grid md:grid-cols-2 gap-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-msblue"></i> Estructuración silábica basada en competencias.</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-msblue"></i> Guionización de recursos multimedia (Microlearning).</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-msblue"></i> Diseño de actividades alineadas al entorno laboral.</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check-circle text-msblue"></i> Instrumentos de evaluación (Rúbricas analíticas).</li>
+                        </ul>
+
+                        <div class="flex gap-4">
+                            <button onclick="document.querySelectorAll('.nav-item')[1].click()" class="bg-msblue hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
+                                Ver Sílabo <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button onclick="document.querySelectorAll('.nav-item')[2].click()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
+                                Ver Guion de Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 2: SÍLABO ===================== -->
+            <section id="silabo" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <i class="fas fa-book text-msblue"></i> Sílabo y Diseño Curricular
+                    </h2>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">1. Sumilla del Curso</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed text-justify">
+                            El curso de "Business Intelligence con Power BI para la Toma de Decisiones" es de naturaleza teórico-práctica. Su propósito es desarrollar en el participante las competencias necesarias para transformar grandes volúmenes de datos en información visual, interactiva y estratégica. A lo largo del curso, el estudiante abordará los fundamentos del Business Intelligence, la extracción y transformación de datos (ETL) con Power Query, el modelado relacional, la creación de expresiones DAX (Data Analysis Expressions) y el diseño de paneles (Dashboards) orientados al Storytelling con datos.
+                        </p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">2. Competencia General</h3>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-700 italic">
+                                "Diseña e implementa soluciones de inteligencia de negocios utilizando Microsoft Power BI, integrando diversas fuentes de datos, estructurando modelos analíticos eficientes y construyendo tableros interactivos que soporten y optimicen la toma de decisiones estratégicas dentro de una organización."
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">3. Programación de Contenidos</h3>
+                    
+                    <!-- Tabla del Sílabo -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="text-xs text-white uppercase bg-slate-700">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 rounded-tl-lg">Unidad / Semana</th>
+                                    <th scope="col" class="px-6 py-3">Resultados de Aprendizaje</th>
+                                    <th scope="col" class="px-6 py-3">Temario Temático</th>
+                                    <th scope="col" class="px-6 py-3 rounded-tr-lg">Evidencia de Aprendizaje</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Unidad 1 -->
+                                <tr class="bg-white border-b border-gray-200 hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold text-slate-800 border-l border-gray-200">
+                                        Unidad 1:<br><span class="text-msblue text-xs font-normal">Fundamentos y ETL</span><br><br><span class="text-xs text-slate-500">Semana 1 - 2</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">
+                                        <ul class="list-disc pl-4 space-y-1">
+                                            <li><strong>Identifica</strong> el flujo de trabajo de BI en las organizaciones.</li>
+                                            <li><strong>Aplica</strong> procesos de limpieza y transformación de datos usando Power Query.</li>
+                                        </ul>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">
+                                        - Introducción al Business Intelligence.<br>
+                                        - Ecosistema Microsoft Power Platform.<br>
+                                        - Conexión a orígenes de datos (Excel, SQL, Web).<br>
+                                        - Editor de Power Query: Tipos de datos, anexar y combinar consultas.
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600 border-r border-gray-200">
+                                        <strong>Laboratorio 1:</strong><br>Archivo .pbix con carga y normalización de un dataset de ventas desestructurado.
+                                    </td>
+                                </tr>
+                                <!-- Unidad 2 -->
+                                <tr class="bg-white border-b border-gray-200 hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold text-slate-800 border-l border-gray-200">
+                                        Unidad 2:<br><span class="text-msblue text-xs font-normal">Modelado de Datos</span><br><br><span class="text-xs text-slate-500">Semana 3 - 4</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">
+                                        <ul class="list-disc pl-4 space-y-1">
+                                            <li><strong>Diseña</strong> modelos relacionales bajo el esquema estrella.</li>
+                                            <li><strong>Formula</strong> cálculos básicos utilizando funciones DAX.</li>
+                                        </ul>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600">
+                                        - Teoría de bases de datos relacionales.<br>
+                                        - Esquema Estrella (Tablas de Hechos y Dimensiones).<br>
+                                        - Relaciones, cardinalidad y filtros cruzados.<br>
+                                        - Introducción a DAX: Columnas calculadas vs Medidas.
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600 border-r border-gray-200">
+                                        <strong>Cuestionario Automático:</strong><br>Evaluación de conceptos de cardinalidad y fundamentos DAX.
+                                    </td>
+                                </tr>
+                                <!-- Unidad 3 -->
+                                <tr class="bg-white border-b border-gray-200 hover:bg-slate-50">
+                                    <td class="px-6 py-4 font-bold text-slate-800 border-l border-gray-200 border-b">
+                                        Unidad 3:<br><span class="text-msblue text-xs font-normal">DAX Avanzado y Visualización</span><br><br><span class="text-xs text-slate-500">Semana 5 - 6</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600 border-b">
+                                        <ul class="list-disc pl-4 space-y-1">
+                                            <li><strong>Desarrolla</strong> expresiones DAX de inteligencia de tiempo.</li>
+                                            <li><strong>Crea</strong> visualizaciones interactivas enfocadas en la experiencia del usuario (UX).</li>
+                                        </ul>
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600 border-b">
+                                        - Funciones CALCULATE y FILTER.<br>
+                                        - Inteligencia de Tiempo (YTD, MTD, SAMEPERIODLASTYEAR).<br>
+                                        - Tipos de gráficos y buenas prácticas de visualización.<br>
+                                        - Storytelling aplicado a Dashboards corporativos.
+                                    </td>
+                                    <td class="px-6 py-4 text-slate-600 border-r border-gray-200 border-b">
+                                        <strong>Proyecto Final (Portafolio):</strong><br>Dashboard gerencial publicado interactivo (Consigna adjunta).
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 3: GUION INSTRUCCIONAL ===================== -->
+            <section id="guion" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-3">
+                            <i class="fas fa-video text-msblue"></i> Guion Instruccional (Cápsula de Video)
+                        </h2>
+                        <button onclick="alert('En un entorno real, esto descargaría el PDF del guion.')" class="text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 px-4 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-download mr-1"></i> Descargar PDF
+                        </button>
+                    </div>
+
+                    <!-- Ficha Técnica -->
+                    <div class="grid md:grid-cols-2 gap-4 mb-8 bg-slate-50 p-5 rounded-lg border border-slate-200 text-sm">
+                        <div>
+                            <p class="mb-2"><strong class="text-slate-800">Curso:</strong> Business Intelligence con Power BI</p>
+                            <p class="mb-2"><strong class="text-slate-800">Unidad:</strong> 2. Modelado de Datos</p>
+                            <p class="mb-2"><strong class="text-slate-800">Tema:</strong> Diferencia entre Columnas Calculadas y Medidas en DAX</p>
+                        </div>
+                        <div>
+                            <p class="mb-2"><strong class="text-slate-800">Duración estimada:</strong> 4 - 5 minutos</p>
+                            <p class="mb-2"><strong class="text-slate-800">Formato:</strong> Presentador en croma + Screencast (Captura de pantalla)</p>
+                            <p class="mb-2"><strong class="text-slate-800">Público:</strong> Profesionales de nivel inicial-intermedio en análisis de datos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Guion Dos Columnas -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left script-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-16 text-center">N°</th>
+                                    <th class="w-2/5">Recurso Visual / Pantalla (Video)</th>
+                                    <th class="w-3/5">Locución / Texto (Audio)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Escena 1 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">1</td>
+                                    <td>
+                                        <strong>Plano Medio Corto - Presentador(a).</strong><br><br>
+                                        <em>Fondo gráfico animado:</em> Logotipo de Power BI y símbolos de fórmulas (fx).<br>
+                                        <em>CGC (Texto en pantalla):</em> ¿Columna o Medida? El dilema de DAX.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a):</strong><br>
+                                        ¡Hola de nuevo! Cuando empezamos a escribir código en DAX, casi todos nos topamos con la misma pregunta: "¿Debería crear una Columna Calculada o una Medida?".<br><br>
+                                        Parece lo mismo, porque ambas nos dan resultados, pero detrás de escena, actúan de forma completamente distinta y afectan el rendimiento de nuestro reporte. Hoy vamos a despejar esta duda de una vez por todas.
+                                    </td>
+                                </tr>
+                                <!-- Escena 2 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">2</td>
+                                    <td>
+                                        <strong>Gráfico a pantalla completa (Motion Graphics).</strong><br><br>
+                                        Aparece un icono de base de datos llenándose línea por línea.<br>
+                                        <em>Texto:</em> Columna Calculada = Contexto de Fila. Consume RAM.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a) (Voz en off):</strong><br>
+                                        Empecemos por las <strong>Columnas Calculadas</strong>. Imagina que estás agregando una nueva columna a Excel. Una columna calculada se evalúa fila por fila en el momento en que se cargan o actualizan los datos. <br><br>
+                                        Esto se llama "Contexto de fila". El resultado se guarda físicamente en el archivo de Power BI, lo que significa que el tamaño de tu archivo aumentará y consumirá más memoria RAM.
+                                    </td>
+                                </tr>
+                                <!-- Escena 3 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">3</td>
+                                    <td>
+                                        <strong>Screencast (Captura de pantalla de Power BI).</strong><br><br>
+                                        Se muestra la vista de "Datos". Se hace clic en "Nueva columna" y se escribe:<br>
+                                        <code>Ganancia = Ventas[Ingreso] - Ventas[Costo]</code><br>
+                                        Se resalta cómo la columna se llena con datos físicos.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a) (Voz en off):</strong><br>
+                                        Las utilizamos principalmente cuando necesitamos usar ese nuevo dato para filtrar nuestro reporte. Por ejemplo, si queremos clasificar clientes por rangos de edad o ventas para ponerlos en el eje de un gráfico, o en un segmentador de datos.
+                                    </td>
+                                </tr>
+                                <!-- Escena 4 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">4</td>
+                                    <td>
+                                        <strong>Gráfico a pantalla completa (Motion Graphics).</strong><br><br>
+                                        Aparece un icono de calculadora brillante con un gráfico de barras cambiando dinámicamente.<br>
+                                        <em>Texto:</em> Medida (Measure) = Contexto de Filtro. Dinámica.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a) (Voz en off):</strong><br>
+                                        Por otro lado, tenemos las <strong>Medidas</strong>. Las medidas son fórmulas que se calculan al vuelo. No se evalúan fila por fila, sino que dependen de lo que el usuario esté mirando en ese momento en el gráfico.<br><br>
+                                        Esto se llama "Contexto de Filtro". Como no se guardan en la base de datos, no aumentan el peso de tu archivo.
+                                    </td>
+                                </tr>
+                                <!-- Escena 5 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">5</td>
+                                    <td>
+                                        <strong>Screencast (Captura de pantalla de Power BI).</strong><br><br>
+                                        Se muestra la vista de "Informe". Se crea una nueva medida:<br>
+                                        <code>Margen % = DIVIDE(SUM(Ventas[Ganancia]), SUM(Ventas[Ingreso]))</code><br>
+                                        Se arrastra a un gráfico y luego se aplica un filtro de año. Se resalta cómo el gráfico se adapta.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a) (Voz en off):</strong><br>
+                                        Las medidas son perfectas para agregaciones: sumas, promedios, porcentajes de crecimiento. <br><br>
+                                        Si calculas un margen porcentual en una columna, y luego sumas esa columna, el resultado matemático será incorrecto. El margen <em>debe</em> ser una medida para que se recalcule correctamente si filtramos por año o por país.
+                                    </td>
+                                </tr>
+                                <!-- Escena 6 -->
+                                <tr>
+                                    <td class="text-center font-bold text-slate-500">6</td>
+                                    <td>
+                                        <strong>Plano Medio Corto - Presentador(a).</strong><br><br>
+                                        <em>CGC (Texto en pantalla):</em> Regla de Oro: Usa Medidas siempre que sea posible.
+                                    </td>
+                                    <td>
+                                        <strong>Presentador(a):</strong><br>
+                                        Como regla general y mejor práctica en Business Intelligence: Utiliza siempre Medidas para tus cálculos numéricos y KPIs. Reserva las Columnas Calculadas <em>solo</em> para cuando necesites usar ese dato para agrupar o filtrar en los ejes de tus gráficos.<br><br>
+                                        Te invito a realizar el cuestionario debajo de este video para comprobar si lograste diferenciar ambos conceptos. ¡Nos vemos en la siguiente lección!
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 4: CONSIGNA ===================== -->
+            <section id="consigna" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <i class="fas fa-tasks text-msblue"></i> Consigna del Proyecto Final
+                    </h2>
+
+                    <div class="prose max-w-none text-slate-600 text-sm">
+                        <div class="bg-blue-50 p-4 border-l-4 border-msblue mb-6">
+                            <h4 class="text-msblue font-bold mb-1">Contexto de la Evaluación</h4>
+                            <p class="m-0">Como diseñadora instruccional, aseguro que el proyecto final conecte el aprendizaje teórico con un escenario laboral real, utilizando el Aprendizaje Basado en Proyectos (ABP).</p>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">1. Título del Proyecto</h3>
+                        <p>Diseño e Implementación de Dashboard Ejecutivo de Ventas para "RetailTech S.A."</p>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">2. Propósito</h3>
+                        <p>Validar la capacidad del estudiante para integrar el flujo completo de BI (Extracción, Transformación, Modelado y Visualización) resolviendo una necesidad real de negocio.</p>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">3. Escenario</h3>
+                        <p>Usted ha sido contratado como Analista BI junior para la empresa "RetailTech S.A.". El Director Comercial necesita visualizar el desempeño de las ventas de los últimos 3 años para la próxima junta de directorio. Actualmente, tienen los datos dispersos en dos archivos: un Excel de presupuestos desordenado y una base de datos de ventas en formato CSV con errores tipográficos.</p>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">4. Entregables Esperados</h3>
+                        <ul class="list-disc pl-6 space-y-2">
+                            <li>Un archivo <code>ProyectoFinal_ApellidoNombre.pbix</code>.</li>
+                            <li>Un documento PDF (máx. 2 páginas) justificando las decisiones de diseño del dashboard y explicando 2 insights (hallazgos) encontrados en los datos.</li>
+                        </ul>
+
+                        <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">5. Requerimientos Técnicos</h3>
+                        <ol class="list-decimal pl-6 space-y-2">
+                            <li><strong>ETL:</strong> Limpiar la columna "Ciudad" que contiene errores (ej. "Líma", "lima", "Lima") usando Power Query. Eliminar valores nulos en la tabla de facturación.</li>
+                            <li><strong>Modelado:</strong> Crear un modelo de estrella conectando la tabla de hechos con al menos 3 dimensiones (Calendario, Producto, Tienda).</li>
+                            <li><strong>DAX:</strong> Crear las siguientes medidas obligatorias:
+                                <ul class="list-circle pl-6 mt-1">
+                                    <li>Total Ingresos Netos.</li>
+                                    <li>% Cumplimiento de Presupuesto.</li>
+                                    <li>Crecimiento Interanual (YoY).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Visualización:</strong> El reporte debe tener máximo 2 páginas. Aplicar la paleta de colores corporativa (Hex: #002D62 y #FFC000). Usar Tooltips personalizados.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 5: RÚBRICA ===================== -->
+            <section id="rubrica" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <i class="fas fa-table text-msblue"></i> Rúbrica Analítica de Evaluación
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-6">Esta rúbrica asegura una calificación objetiva del Proyecto Final, alineando los resultados de aprendizaje con los criterios de evaluación. (Puntaje Total: 20 puntos).</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="text-xs text-white uppercase bg-slate-700">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3 rounded-tl-lg w-1/5">Criterio</th>
+                                    <th scope="col" class="px-4 py-3 w-1/5">Sobresaliente (4-5 pts)</th>
+                                    <th scope="col" class="px-4 py-3 w-1/5">Logrado (3 pts)</th>
+                                    <th scope="col" class="px-4 py-3 w-1/5">En Proceso (2 pts)</th>
+                                    <th scope="col" class="px-4 py-3 rounded-tr-lg w-1/5">Deficiente (0-1 pt)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b border-gray-200">
+                                    <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50">1. Transformación de Datos (Power Query)</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Aplica limpieza avanzada, corrige todos los errores tipográficos, elimina nulos y tipifica correctamente las columnas.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Limpia los datos básicos y tipifica columnas, pero omite corregir algunos errores menores de texto.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Carga los datos con transformaciones incompletas o errores de tipos de datos.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Carga los datos tal como están sin aplicar procesos de limpieza en Power Query.</td>
+                                </tr>
+                                <tr class="bg-white border-b border-gray-200">
+                                    <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50">2. Modelado Relacional</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Diseña un modelo estrella perfecto. Define direcciones de filtro cruzado únicas y ocultó claves primarias.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">El modelo es estrella y funciona, pero dejó visibles las claves que no deben usarse en visualizaciones.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Relaciones ambiguas o "muchos a muchos" no resueltas adecuadamente.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Una sola tabla plana gigante o no hay relaciones definidas.</td>
+                                </tr>
+                                <tr class="bg-white border-b border-gray-200">
+                                    <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50">3. Fórmulas DAX</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Crea todas las medidas solicitadas (incluyendo inteligencia de tiempo) organizadas en una tabla de medidas.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Crea las medidas solicitadas, pero presenta errores menores en la lógica de Inteligencia de Tiempo.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Usa columnas calculadas en lugar de medidas para agregaciones, afectando el modelo.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">No aplica funciones DAX; usa sumarizaciones implícitas (arrastrar y soltar).</td>
+                                </tr>
+                                <tr class="bg-white border-b border-gray-200">
+                                    <td class="px-4 py-4 font-bold text-slate-800 bg-slate-50">4. Visualización y UX</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Dashboard intuitivo, respeta paleta de colores, usa tooltips y el espacio en blanco adecuadamente.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Gráficos funcionales y legibles, pero falta alineación y jerarquía visual.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Exceso de gráficos (ruido visual), colores estridentes o tipos de gráfico mal elegidos.</td>
+                                    <td class="px-4 py-4 text-slate-600 border-l border-gray-200">Visualizaciones incompletas o ilegibles que no responden al contexto de negocio.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 6: PERFIL DOCENTE ===================== -->
+            <section id="perfil" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <i class="fas fa-user-tie text-msblue"></i> Perfil Sugerido del Experto Temático (SME)
+                    </h2>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3 bg-slate-50 p-6 rounded-lg border border-slate-200 flex flex-col items-center text-center">
+                            <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-chalkboard-teacher text-4xl text-slate-400"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800">Docente / Facilitador</h3>
+                            <p class="text-sm text-msblue font-medium mt-1">Especialista en Datos</p>
+                        </div>
+                        <div class="md:w-2/3 space-y-4 text-sm text-slate-600">
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Formación Académica</h4>
+                                <ul class="list-disc pl-5">
+                                    <li>Profesional en Ingeniería de Sistemas, Estadística, Administración de Empresas, o carreras afines.</li>
+                                    <li>Deseable: Certificación Oficial Microsoft Data Analyst Associate (PL-300).</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Experiencia Profesional</h4>
+                                <ul class="list-disc pl-5">
+                                    <li>Mínimo 3 años de experiencia comprobada implementando soluciones de Inteligencia de Negocios en el sector corporativo.</li>
+                                    <li>Dominio avanzado de DAX y Power Query M.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Habilidades Pedagógicas</h4>
+                                <ul class="list-disc pl-5">
+                                    <li>Habilidad para comunicar conceptos técnicos de manera sencilla (Storytelling).</li>
+                                    <li>Experiencia previa en facilitación de entornos virtuales de aprendizaje (LMS).</li>
+                                    <li>Dominio de herramientas de videoconferencia y dinamización de clases sincrónicas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SECCIÓN 7: REQUISITOS ===================== -->
+            <section id="requisitos" class="content-section hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <i class="fas fa-laptop-code text-msblue"></i> Requerimientos de Software y Hardware
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="fab fa-windows text-2xl text-blue-500"></i>
+                                <h3 class="font-bold text-slate-800">Software Necesario</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <span><strong>Sistema Operativo:</strong> Windows 10 o superior (Power BI Desktop no es compatible nativamente con macOS, usuarios Mac requieren máquina virtual o Parallels).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <span><strong>Aplicación:</strong> Microsoft Power BI Desktop (Versión gratuita, descargable desde Microsoft Store para actualizaciones automáticas).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <span><strong>Otros:</strong> Microsoft Excel (2016 o superior) para revisión de datos de origen.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="fas fa-microchip text-2xl text-slate-700"></i>
+                                <h3 class="font-bold text-slate-800">Hardware Recomendado</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-memory text-slate-400 mt-1"></i>
+                                    <span><strong>Memoria RAM:</strong> 8 GB mínimo (Se recomiendan 16 GB para modelos de datos grandes).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-hdd text-slate-400 mt-1"></i>
+                                    <span><strong>Procesador:</strong> Procesador x64 a 1,4 GHz (Se recomienda Intel Core i5 / AMD Ryzen 5 o superior).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-desktop text-slate-400 mt-1"></i>
+                                    <span><strong>Monitor:</strong> Resolución mínima de 1440x900. (Recomendado 1920x1080 o configuración de monitores duales para el desarrollo).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                         <h3 class="text-sm font-bold text-slate-800 mb-2">Referencias (Normas APA 7ma ed.)</h3>
+                         <ul class="text-xs text-slate-500 space-y-2 pl-4 list-none">
+                            <li>• Ferrari, A., & Russo, M. (2019). <em>The Definitive Guide to DAX: Business intelligence with Microsoft Power BI, SQL Server Analysis Services, and Excel</em> (2nd ed.). Microsoft Press.</li>
+                            <li>• Microsoft Learn. (2023). <em>Modelar datos en Power BI</em>. Recuperado de https://learn.microsoft.com/es-es/training/paths/model-power-bi/</li>
+                         </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 pb-8 pt-4">
+            <p>Diseñado por Gerdy Alexia Pinares Loayza - Diseñadora Instruccional Freelance.</p>
+            <p>Elaborado como portafolio demostrativo (2026).</p>
+        </footer>
+    </main>
+
+    <script>
+        // Función para manejar la navegación interna sin recargar la página
+        function showSection(sectionId, element) {
+            // 1. Ocultar todas las secciones
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('block');
+            });
+
+            // 2. Mostrar la sección seleccionada
+            const targetSection = document.getElementById(sectionId);
+            if(targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+            }
+
+            // 3. Actualizar estado visual de los botones del menú (Desktop)
+            const navItems = document.querySelectorAll('aside .nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active', 'bg-slate-50');
+                item.style.backgroundColor = ''; 
+                item.style.color = '#475569'; // text-slate-600
+                item.style.borderLeftColor = 'transparent';
+                item.style.fontWeight = 'normal';
+            });
+
+            // Resaltar el botón clickeado
+            if(element && element.closest('aside')) {
+                element.classList.add('active');
+                element.style.backgroundColor = '#e5f1fb';
+                element.style.color = '#0078D4';
+                element.style.borderLeftColor = '#0078D4';
+                element.style.fontWeight = '600';
+            }
+            
+            // Scroll arriba
+            document.querySelector('main').scrollTop = 0;
+        }
+
+        // Función para abrir/cerrar el menú en móviles
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>
